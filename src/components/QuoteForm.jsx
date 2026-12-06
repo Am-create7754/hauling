@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, Clock, LoaderCircle, Mail, Phone, AlertCircle, Rot
 import Reveal from './ui/Reveal'
 import { business, materials } from '../data/businessData'
 import { submitQuote, isDemoMode } from '../lib/quoteService'
+import { asset } from '../lib/asset'
 
 const loadSizes = ['Single load', '2 – 5 loads', '6 – 10 loads', '10+ loads / ongoing project', 'Not sure — help me estimate']
 
@@ -161,7 +162,7 @@ export default function QuoteForm() {
         {/* Info column */}
         <Reveal className="bg-charcoal text-bone relative overflow-hidden lg:col-span-5">
           <img
-            src="/images/tx-shovel-sm.webp"
+            src={asset('/images/tx-shovel-sm.webp')}
             alt=""
             aria-hidden="true"
             loading="lazy"

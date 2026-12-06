@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Phone, Pause, Play, MapPin } from 'lucide-react'
 import { business } from '../data/businessData'
+import { asset } from '../lib/asset'
 
 /**
  * Hero video sources. Locally hosted, H.264 MP4, muted, no audio track.
@@ -9,9 +10,9 @@ import { business } from '../data/businessData'
  * excavator loading a dump truck, and an American dump truck unloading.
  */
 const VIDEO = {
-  mobile: { src: '/media/hero-mobile.mp4', poster: '/media/hero-poster-mobile.jpg' },
-  tablet: { src: '/media/hero-720.mp4', poster: '/media/hero-poster.jpg' },
-  desktop: { src: '/media/hero-1080.mp4', poster: '/media/hero-poster.jpg' },
+  mobile: { src: asset('/media/hero-mobile.mp4'), poster: asset('/media/hero-poster-mobile.jpg') },
+  tablet: { src: asset('/media/hero-720.mp4'), poster: asset('/media/hero-poster.jpg') },
+  desktop: { src: asset('/media/hero-1080.mp4'), poster: asset('/media/hero-poster.jpg') },
 }
 
 function pickVariant() {

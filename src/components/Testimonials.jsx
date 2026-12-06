@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Info, ExternalLink } from 'lucide-react'
 import Reveal from './ui/Reveal'
 import { testimonials, business } from '../data/businessData'
+import { asset } from '../lib/asset'
 
 function GoogleProfileLink() {
   if (business.googleProfileUrl) {
@@ -39,7 +40,7 @@ export default function Testimonials() {
   return (
     <section id="testimonials" className="bg-charcoal relative overflow-hidden py-24 lg:py-36">
       <img
-        src="/images/tx-gravel-sm.webp"
+        src={asset('/images/tx-gravel-sm.webp')}
         alt=""
         aria-hidden="true"
         loading="lazy"

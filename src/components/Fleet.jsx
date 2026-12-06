@@ -5,6 +5,7 @@ import SectionHeading from './ui/SectionHeading'
 import Picture from './ui/Picture'
 import Reveal from './ui/Reveal'
 import { fleet } from '../data/businessData'
+import { asset } from '../lib/asset'
 
 export default function Fleet() {
   const [i, setI] = useState(0)
@@ -133,7 +134,7 @@ export default function Fleet() {
                   <span className={`bg-amber absolute top-0 left-0 h-[3px] transition-all duration-500 ${on ? 'w-full' : 'w-0'}`} />
                   <span className="relative h-14 w-20 shrink-0 overflow-hidden">
                     <img
-                      src={`${f.image}-sm.webp`}
+                      src={asset(`${f.image}-sm.webp`)}
                       alt=""
                       loading="lazy"
                       className={`h-full w-full object-cover transition-all duration-500 ${on ? '' : 'opacity-60 grayscale group-hover:opacity-90'}`}

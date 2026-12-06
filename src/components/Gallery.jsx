@@ -5,6 +5,7 @@ import SectionHeading from './ui/SectionHeading'
 import Picture from './ui/Picture'
 import Reveal from './ui/Reveal'
 import { gallery } from '../data/businessData'
+import { asset } from '../lib/asset'
 
 // Editorial layout map (desktop 12-col, 120px rows). Mobile uses a simpler 2-col rhythm.
 const layout = [
@@ -118,7 +119,7 @@ export default function Gallery() {
               <AnimatePresence mode="wait">
                 <motion.img
                   key={open}
-                  src={`${gallery[open].src}.webp`}
+                  src={asset(`${gallery[open].src}.webp`)}
                   alt={gallery[open].alt}
                   className="max-h-full max-w-full object-contain"
                   initial={{ opacity: 0, scale: 0.985 }}
