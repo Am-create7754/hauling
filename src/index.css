@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-charcoal: #171a1d;
+  --color-coal: #111315;
+  --color-slate: #252b30;
+  --color-slate-2: #2e353b;
+  --color-amber: #f5a623;
+  --color-amber-deep: #d98c0a;
+  --color-bone: #f5f4f0;
+  --color-bone-2: #ebe9e2;
+  --color-steel: #a5a9ad;
+  --color-steel-dark: #6b7075;
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-label: 'Barlow', 'Inter Variable', sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --ease-industrial: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-charcoal text-bone font-sans antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+  section[id],
+  [id='quote'] {
+    scroll-margin-top: 72px;
+  }
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-charcoal);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* Section eyebrow: index number + label with an amber tick */
+  .eyebrow {
+    @apply font-label inline-flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.22em] uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply bg-amber inline-block h-[2px] w-7;
+  }
+
+  .display {
+    @apply font-display leading-[0.92] font-bold tracking-[-0.005em] uppercase;
+  }
+
+  /* Buttons — square-shouldered, industrial */
+  .btn {
+    @apply font-label relative inline-flex min-h-[52px] items-center justify-center gap-3 px-7 text-[0.82rem] font-bold tracking-[0.16em] uppercase transition-[background-color,color,border-color,transform] duration-300 select-none;
+  }
+  .btn-primary {
+    @apply bg-amber text-charcoal hover:bg-bone;
+  }
+  .btn-outline {
+    @apply border border-white/30 text-bone hover:border-bone hover:bg-bone hover:text-charcoal;
+  }
+  .btn-outline-dark {
+    @apply border-charcoal/25 text-charcoal hover:bg-charcoal hover:text-bone border;
+  }
+  .btn-dark {
+    @apply bg-charcoal text-bone hover:bg-amber hover:text-charcoal;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.35s var(--ease-industrial);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .demo-tag {
+    @apply font-label border-amber/50 text-amber inline-flex items-center gap-1.5 border px-2 py-[3px] text-[0.62rem] leading-none font-semibold tracking-[0.16em] whitespace-nowrap uppercase;
+  }
+  .demo-tag-dark {
+    @apply font-label border-charcoal/30 text-charcoal/70 inline-flex items-center gap-1.5 border px-2 py-[3px] text-[0.62rem] leading-none font-semibold tracking-[0.16em] whitespace-nowrap uppercase;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Fine grid / blueprint texture used sparingly on dark panels */
+  .grid-texture {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Hazard stripe accent */
+  .hazard {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-amber) 0 10px,
+      var(--color-charcoal) 10px 20px
+    );
+  }
+
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Form fields */
+.field-input {
+  @apply text-charcoal placeholder:text-charcoal/35 border-charcoal/15 focus:border-charcoal block min-h-[52px] w-full border bg-white px-4 text-[0.95rem] transition-colors outline-none;
+}
+.field-input[aria-invalid='true'] {
+  @apply border-red-600 bg-red-50/40;
+}
+select.field-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23171A1D' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+input[type='date'].field-input::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+/* Leaflet dark-theme tuning */
+.leaflet-container {
+  background: #111315;
+  font-family: var(--font-sans);
+}
+.leaflet-control-attribution {
+  background: rgba(17, 19, 21, 0.75) !important;
+  color: #8a8f94 !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #c8cbce !important;
+}
+.leaflet-bar a {
+  background: #252b30 !important;
+  color: #f5f4f0 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+}
+.leaflet-bar {
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #f5f4f0;
+  color: #171a1d;
+  border-radius: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.leaflet-popup-content {
+  margin: 12px 16px;
+}
+.ir-tiles {
+  filter: grayscale(1) invert(1) brightness(0.78) contrast(1.15);
+}
+.ir-marker {
+  background: transparent;
+  border: 0;
+}
+
+@keyframes ir-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes ir-scroll {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+@keyframes ir-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
